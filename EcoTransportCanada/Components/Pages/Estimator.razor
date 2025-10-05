@@ -1,0 +1,132 @@
+﻿@page "/estimator"
+@rendermode InteractiveServer
+
+<PageTitle>Emissions Estimator</PageTitle>
+
+<h1>Average CO₂ per km</h1>
+
+<style>
+    /* * Novo Efeito: Elevação com Sombra Verde e AJUSTE DE ESPAÇAMENTO
+     */
+    
+    /* Estilo do item/container */
+    .transport-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* ESPAÇAMENTO REDUZIDO para 5px */
+        padding: 5px; 
+        position: relative; 
+        cursor: pointer;
+        
+        transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; 
+        
+        border-radius: 8px; 
+        
+        /* Sombra inicial mais sutil, para não criar um bloco grande de cor */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+    }
+    
+    /* O que acontece quando o mouse passa por cima (o "Lift" e a Sombra Verde) */
+    .transport-item:hover {
+        /* Move o item ligeiramente para cima */
+        transform: translateY(-6px); 
+        
+        /* Sombra de destaque: A sombra principal está mais alta e a verde brilha. */
+        box-shadow: 
+            0 15px 30px rgba(0, 0, 0, 0.2), /* Sombra preta principal */
+            0 0 15px rgba(76, 175, 80, 0.7); /* Sombra Verde (#4CAF50) - O DESTAQUE */
+    }
+
+    /* Estiliza a imagem */
+    .transport-image {
+        width: 220px;
+        height: 220px;
+        display: block; 
+        border-radius: 5px; 
+        backface-visibility: hidden; 
+    }
+
+    /* O texto também foi ajustado para colar mais na imagem */
+    .transport-item p {
+        margin-top: 0.25rem !important; /* Reduz o espaçamento entre imagem e texto */
+        line-height: 1.3;
+    }
+</style>
+
+
+<div style="
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+">
+    <div class="transport-item">
+        <img src="imagem/eletric.png" alt="Electric Car" class="transport-image" />
+        <p style="margin-top:0.5rem;">
+            Electric car<br />
+            Cleaner option<br />
+            Lower emissions
+        </p>
+    </div>
+
+    <div class="transport-item">
+        <img src="imagem/car.png" alt="Gas Car" class="transport-image" />
+        <p style="margin-top:0.5rem;">
+            Gas car<br />
+            Higher CO₂<br />
+            Less sustainable
+        </p>
+    </div>
+
+    <div class="transport-item">
+        <img src="imagem/bike.png" alt="Bike" class="transport-image" />
+        <p style="margin-top:0.5rem;">
+            Bicycle<br />
+            Zero emissions<br />
+            Healthy lifestyle
+        </p>
+    </div>
+
+    <div class="transport-item">
+        <img src="imagem/bus.png" alt="Bus" class="transport-image" />
+        <p style="margin-top:0.5rem;">
+            Bus transport<br />
+            Shared mobility<br />
+            Fewer emissions
+        </p>
+    </div>
+
+    <div class="transport-item">
+        <img src="imagem/train.png" alt="Train" class="transport-image" />
+        <p style="margin-top:0.5rem;">
+            Train<br />
+            Efficient travel<br />
+            Low CO₂ per km
+        </p>
+    </div>
+
+    <div class="transport-item">
+        <img src="imagem/walk.png" alt="Walking" class="transport-image" />
+        <p style="margin-top:0.5rem;">
+            Walking<br />
+            Zero emissions<br />
+            100% eco-friendly
+        </p>
+    </div>
+</div>
+@* <button class="btn btn-primary" @onclick="IncrementCount">Click me</button> *@
+
+@code {
+    private int currentCount = 0;
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+}

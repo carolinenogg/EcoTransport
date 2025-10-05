@@ -1,0 +1,97 @@
+﻿@page "/calculator"
+@rendermode InteractiveServer
+
+<PageTitle>CO₂ Emissions Calculator</PageTitle>
+
+<h1 style="text-align:center;">CO₂ Emissions Calculator</h1>
+
+<div style="max-width: 600px; margin: 2rem auto; text-align: center;">
+    <p>Enter the distance you plan to travel (in kilometers):</p>
+
+    <input type="number" @bind="distanceKm" style="
+        padding: 0.5rem; 
+        width: 200px; 
+        border-radius: 6px; 
+        border: 1px solid #ccc;
+        text-align: center;" 
+        placeholder="Ex: 100" />
+
+    <button type="button" @onclick="CalculateEmissions" style="
+        margin-left: 1rem; 
+        padding: 0.5rem 1rem;
+        background-color: #2e7d32; 
+        color: white; 
+        border: none; 
+        border-radius: 6px;
+        cursor: pointer;">
+        Calculate
+    </button>
+</div>
+
+@if (showResults)
+{
+    <div style="max-width: 700px; margin: 2rem auto;">
+        <h3>Results for @distanceKm km:</h3>
+
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="background-color: #e8f5e9;">
+                    <th style="padding: 10px;">Transport</th>
+                    <th style="padding: 10px;">CO₂ (g/km)</th>
+                    <th style="padding: 10px;">Total (g)</th>
+                    <th style="padding: 10px;">Insight</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in transports)
+                {
+                    <tr>
+                        <td style="padding: 8px;">@t.Emoji @t.Name</td>
+                        <td style="padding: 8px;">@t.EmissionPerKm</td>
+                        <td style="padding: 8px;">@((t.EmissionPerKm * distanceKm).ToString("N0"))</td>
+                        <td style="padding: 8px;">@t.Message</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div style="text-align:center; margin-top:2rem;">
+        <p><strong>Tip:</strong> Choosing public transport or cycling can reduce your emissions by up to 90% compared to driving a gasoline car.</p>
+    </div>
+}
+
+@code {
+    private double distanceKm = 0;
+    private bool showResults = false;
+    
+    private List<TransportType> transports = new List<TransportType>
+    {
+        new TransportType { Name = "🚗 Gasoline Car", EmissionPerKm = 192, Message = "Traditional cars produce the most CO₂ emissions per km." },
+        new TransportType { Name = "⚡ Electric Car", EmissionPerKm = 53, Message = "Using an electric car drastically reduces your emissions." },
+        new TransportType { Name = "🚌 Bus", EmissionPerKm = 105, Message = "Public transit can reduce your footprint by around 50%." },
+        new TransportType { Name = "🚆 Train", EmissionPerKm = 41, Message = "Trains are one of the most efficient collective transport options." },
+        new TransportType { Name = "🚲 Bicycle", EmissionPerKm = 0, Message = "Cycling produces zero emissions and improves your health." },
+        new TransportType { Name = "🚶 Walking", EmissionPerKm = 0, Message = "Walking is 100% green and healthy." }
+    };
+
+    private void CalculateEmissions()
+    {
+        showResults = distanceKm > 0;
+    }
+
+    private class TransportType
+    {
+        public string Name { get; set; } = "";
+        public string Emoji 
+        { 
+            get 
+            {
+                var parts = Name.Split(' ', 2);
+                return parts.Length > 0 ? parts[0] : "";
+            }
+        }
+        public int EmissionPerKm { get; set; }
+        public string Message { get; set; } = "";
+    }
+}
